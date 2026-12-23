@@ -1,7 +1,8 @@
-import { getTranslations } from 'next-intl/server'
-import Link from 'next/link'
+import { getLocale, getTranslations } from 'next-intl/server'
 
-import { site } from '@/lib/site'
+import { Link } from '@/i18n/navigation'
+import { textLanguage } from '@/lib/language'
+import { localePath, site } from '@/lib/site'
 
 import { JsonLd } from './JsonLd'
 
@@ -9,6 +10,7 @@ export type Crumb = { label: string; href: string }
 
 /** The top of every inner page: breadcrumbs with their structured data, the page's only h1, and an intro beside it. */
 export async function PageHeader({ title, intro, crumbs }: { title: string; intro?: string; crumbs: Crumb[] }) {
+  const locale = await getLocale()
   const t = await getTranslations('nav')
   const trail = [{ label: t('home'), href: '/' }, ...crumbs]
 
@@ -22,7 +24,7 @@ export async function PageHeader({ title, intro, crumbs }: { title: string; intr
             '@type': 'ListItem',
             position: i + 1,
             name: c.label,
-            item: `${site.url}${c.href}`,
+            item: `${site.url}${localePath(locale, c.href)}`,
           })),
         }}
       />
@@ -33,7 +35,7 @@ export async function PageHeader({ title, intro, crumbs }: { title: string; intr
               <li key={c.href} className="flex items-center gap-2">
                 {i > 0 && <span aria-hidden="true">/</span>}
                 {i === trail.length - 1 ? (
-                  <span aria-current="page">{c.label}</span>
+                  <span aria-current="page" {...textLanguage(c.label)}>{c.label}</span>
                 ) : (
                   <Link href={c.href} className="inline-block py-3 underline decoration-line underline-offset-4 hover:text-link hover:decoration-link">
                     {c.label}
@@ -44,7 +46,7 @@ export async function PageHeader({ title, intro, crumbs }: { title: string; intr
           </ol>
         </nav>
         <div className="mt-6 grid gap-x-12 gap-y-5 lg:mt-10 lg:grid-cols-12 lg:items-end">
-          <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-ink sm:text-5xl lg:col-span-7">{title}</h1>
+          <h1 {...textLanguage(title)} className="text-4xl leading-[1.1] rtl:text-right rtl:leading-[1.3] font-semibold tracking-tight text-balance text-ink sm:text-5xl lg:col-span-7">{title}</h1>
           {intro && <p className="max-w-xl text-lg leading-relaxed lg:col-span-5">{intro}</p>}
         </div>
       </div>

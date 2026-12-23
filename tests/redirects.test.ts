@@ -1,4 +1,4 @@
-import { unstable_getResponseFromNextConfig as respond } from 'next/experimental/testing/server'
+import { getRewrittenUrl, unstable_getResponseFromNextConfig as respond } from 'next/experimental/testing/server'
 import { beforeAll, describe, expect, it } from 'vitest'
 
 import sitemap from '@/app/sitemap'
@@ -53,5 +53,19 @@ describe('addresses of the old site', () => {
       const path = new URL(url).pathname
       expect([path, (await visit(path)).to]).toEqual([path, null])
     }
+  })
+})
+
+describe('an address with a dot and no file', () => {
+  const shown = async (path: string) => getRewrittenUrl(await respond({ url: `${site}${path}`, nextConfig: nextConfig as never }))?.replace(site, '') ?? null
+
+  // Such an address skips src/proxy.ts. Without this, "old.php" would be taken for a language.
+  it('shows the English not-found page', async () => {
+    expect(await shown('/old.php')).toBe('/en/old.php')
+    expect(await shown('/ku/old.pdf')).toBe('/en/ku/old.pdf')
+  })
+
+  it('leaves uploaded pictures and the admin alone', async () => {
+    for (const path of ['/api/media/file/a.webp', '/admin/a.js', '/ku/about']) expect([path, await shown(path)]).toEqual([path, null])
   })
 })

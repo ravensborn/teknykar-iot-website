@@ -12,6 +12,7 @@
     "faq": "FAQ",
     "about": "About",
     "contact": "Contact us",
+    "language": "Language",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "main": "Main menu",
@@ -24,7 +25,8 @@
     "readMore": "Read more",
     "previous": "Newer",
     "next": "Older",
-    "page": "Page {page} of {total}"
+    "page": "Page {page} of {total}",
+    "englishOnly": "This page is only available in English for now."
   },
   "home": {
     "metaTitle": "Teknykar IoT: sensors, networks and monitoring in Erbil",
@@ -335,6 +337,13 @@
       "email": "Email address",
       "phone": "Phone (optional)",
       "topic": "What is it about?",
+      "topics": {
+        "project": "A new IoT project",
+        "platform": "The Teknykar platform",
+        "sensors": "Sensors and gateways",
+        "support": "Help with an existing system",
+        "other": "Something else"
+      },
       "message": "Message",
       "send": "Send message",
       "sending": "Sending…",

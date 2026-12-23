@@ -1,6 +1,11 @@
+import { hasLocale } from 'next-intl'
 import { getRequestConfig } from 'next-intl/server'
 
-import messages from '../messages/en.json'
+import { routing } from './routing'
 
-// The site is in English only, so its addresses carry no language.
-export default getRequestConfig(async () => ({ locale: 'en', messages }))
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale
+  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
+
+  return { locale, messages: (await import(`../messages/${locale}.json`)).default }
+})

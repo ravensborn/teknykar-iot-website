@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { type ContactState, sendMessage } from '@/app/(frontend)/contact/actions'
+import { type ContactState, sendMessage } from '@/app/(frontend)/[locale]/contact/actions'
 import { contactTopic, contactTopics } from '@/lib/contactTopics'
 
 import { payload, resetDatabase } from './support/db'
@@ -28,14 +28,22 @@ describe('the contact form', () => {
   })
 
   it('saves a message under every topic the form offers, and an unknown topic as the first one', async () => {
-    for (const { value } of contactTopics) {
+    for (const value of contactTopics) {
       visitor.reset()
       expect(await sendMessage(idle, form({ topic: value }))).toEqual({ status: 'sent' })
     }
     visitor.reset()
     expect(await sendMessage(idle, form({ topic: 'made-up' }))).toEqual({ status: 'sent' })
 
-    expect((await messages()).map((m) => m.topic)).toEqual([...contactTopics.map((t) => t.value), contactTopics[0].value])
+    expect((await messages()).map((m) => m.topic)).toEqual([...contactTopics, contactTopics[0]])
+  })
+
+  it('notes the language of the page, so staff know which one to answer in', async () => {
+    for (const locale of ['en', 'ku', 'ar'] as const) {
+      visitor.locale = locale
+      expect(await sendMessage(idle, form())).toEqual({ status: 'sent' })
+    }
+    expect((await messages()).map((m) => m.language)).toEqual(['en', 'ku', 'ar'])
   })
 
   it('accepts a message without a phone number', async () => {
@@ -100,7 +108,7 @@ describe('the contact form', () => {
 
 describe('the topic in a link to the contact page', () => {
   it('picks the named topic, and the first one for anything else', () => {
-    for (const { value } of contactTopics) expect(contactTopic(value)).toBe(value)
-    for (const value of [undefined, '', 'made-up', ['platform', 'sensors']]) expect(contactTopic(value)).toBe(contactTopics[0].value)
+    for (const value of contactTopics) expect(contactTopic(value)).toBe(value)
+    for (const value of [undefined, '', 'made-up', ['platform', 'sensors']]) expect(contactTopic(value)).toBe(contactTopics[0])
   })
 })

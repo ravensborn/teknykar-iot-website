@@ -3,28 +3,34 @@ import type { ReactNode } from 'react'
 import { renderToReadableStream } from 'react-dom/server'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import ArticlePage, { generateMetadata as articleMetadata } from '@/app/(frontend)/articles/[slug]/page'
-import ArticlesPage, { generateMetadata as articlesMetadata } from '@/app/(frontend)/articles/page'
-import ContactPage from '@/app/(frontend)/contact/page'
-import FaqPage from '@/app/(frontend)/faq/page'
-import HomePage from '@/app/(frontend)/page'
-import PlatformPage from '@/app/(frontend)/platform/page'
-import ProjectPage, { generateMetadata as projectMetadata } from '@/app/(frontend)/projects/[slug]/page'
-import ProjectsPage from '@/app/(frontend)/projects/page'
-import WhyPage from '@/app/(frontend)/why-iot/page'
+import ArticlePage, { generateMetadata as articleMetadata } from '@/app/(frontend)/[locale]/articles/[slug]/page'
+import ArticlesPage, { generateMetadata as articlesMetadata } from '@/app/(frontend)/[locale]/articles/page'
+import ContactPage from '@/app/(frontend)/[locale]/contact/page'
+import FaqPage from '@/app/(frontend)/[locale]/faq/page'
+import HomePage from '@/app/(frontend)/[locale]/page'
+import PlatformPage from '@/app/(frontend)/[locale]/platform/page'
+import PrivacyPage, { generateMetadata as privacyMetadata } from '@/app/(frontend)/[locale]/privacy/page'
+import ProjectPage, { generateMetadata as projectMetadata } from '@/app/(frontend)/[locale]/projects/[slug]/page'
+import ProjectsPage from '@/app/(frontend)/[locale]/projects/page'
+import WhyPage from '@/app/(frontend)/[locale]/why-iot/page'
 import { publishedLists } from '@/lib/data'
 import { legacyRedirects } from '@/lib/legacyRedirects'
-import messages from '@/messages/en.json'
+import ar from '@/messages/ar.json'
+import en from '@/messages/en.json'
+import ku from '@/messages/ku.json'
 import type { Article } from '@/payload-types'
 
 import { createArticle, createMedia, createPartner, createProject, payload, picture, resetDatabase } from './support/db'
+import { visitor } from './support/visitor'
 
 // What staff publish in the admin has to reach the right pages, and what they hide must not.
 // These tests read the records from the pages; the pages' own wording and look are left alone.
 beforeEach(resetDatabase)
 
-async function html(page: Promise<ReactNode>) {
-  const stream = await renderToReadableStream(<NextIntlClientProvider locale="en" timeZone="Asia/Baghdad" messages={messages}>{await page}</NextIntlClientProvider>)
+const messages = { en, ku, ar }
+
+async function html(page: ReactNode | Promise<ReactNode>) {
+  const stream = await renderToReadableStream(<NextIntlClientProvider locale={visitor.locale} timeZone="Asia/Baghdad" messages={messages[visitor.locale]}>{await page}</NextIntlClientProvider>)
   await stream.allReady
   return new Response(stream).text()
 }
@@ -252,5 +258,48 @@ describe('redirects to a part of a page', () => {
 
     expect(targets.length).toBeGreaterThan(0)
     for (const [path, part] of targets.map((to) => to.split('#'))) expect(pages[path], `${path}#${part}`).toContain(`id="${part}"`)
+  })
+})
+
+describe('the Kurdish and Arabic pages', () => {
+  const link = (id: number) => ({ type: 'link', ...base, version: 3, id: 'a'.repeat(24), fields: { linkType: 'internal', newTab: false, doc: { relationTo: 'articles', value: id } }, children: [text('more')] })
+  const translate = async (id: number, locale: 'ku' | 'ar', data: Partial<Article>) => (await payload()).update({ collection: 'articles', id, locale, data })
+
+  it('show the translation, and links that stay in the language', async () => {
+    const other = await createArticle({ slug: 'other', publishedAt: day(1) })
+    const article = await createArticle({ slug: 'lorawan', title: 'Networks', publishedAt: day(2) })
+    await translate(article.id, 'ku', { title: 'تۆڕەکان', summary: 'پوختە', content: richText(paragraph(link(other.id))) })
+    visitor.locale = 'ku'
+
+    const page = await html(ArticlePage(slug('lorawan')))
+
+    expect(page).toContain('تۆڕەکان')
+    expect(page).not.toContain('Networks')
+    expect(page).toContain('2ی کانوونی')
+    expect([...page.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]).filter((href) => !/^\/ku(\/|\?|$)/.test(href))).toEqual([])
+    expect(page).toContain('href="/ku/articles/other"')
+    expect(structured(page, 'Article').mainEntityOfPage).toBe('https://test.example/ku/articles/lorawan')
+    expect(structured(page, 'BreadcrumbList').itemListElement[0].item).toBe('https://test.example/ku')
+    expect(await articleMetadata(slug('lorawan'))).toMatchObject({ title: 'تۆڕەکان', alternates: { canonical: '/ku/articles/lorawan', languages: { en: '/articles/lorawan', ku: '/ku/articles/lorawan' } } })
+  })
+
+  it('show a text without a translation in English, marked as English, with the English page as the original', async () => {
+    await createArticle({ slug: 'lorawan', title: 'Networks' })
+    visitor.locale = 'ar'
+
+    expect(await html(ArticlePage(slug('lorawan')))).toMatch(/<h1 lang="en" dir="ltr"[^>]*>Networks</)
+    expect((await articleMetadata(slug('lorawan'))).alternates).toEqual({ canonical: '/articles/lorawan', languages: undefined })
+  })
+
+  it('show the legal pages in English with a note that says so', async () => {
+    for (const locale of ['ku', 'ar'] as const) {
+      visitor.locale = locale
+      const page = await html(PrivacyPage())
+      expect(page).toContain(messages[locale].common.englishOnly)
+      expect(page).toMatch(/<article lang="en" dir="ltr"/)
+      expect((await privacyMetadata()).alternates?.canonical).toBe('/privacy')
+    }
+    visitor.locale = 'en'
+    expect(await html(PrivacyPage())).not.toContain(en.common.englishOnly)
   })
 })

@@ -19,9 +19,14 @@ const files = (extension: string) => readdirSync(folder).filter((file) => file.e
 const migratedName = 'teknykar_migrations_test'
 type Pool = { query: (text: string) => Promise<{ rows: Record<string, unknown>[] }>; end: () => Promise<void> }
 let migrated: Pool | undefined
+// A third one, with content from before the site had languages.
+const contentName = 'teknykar_content_test'
+let withContent: Pool | undefined
 
 afterAll(async () => {
   await migrated?.end()
+  await withContent?.end()
+  await ((await payload()).db.pool as Pool).query(`drop database if exists ${contentName}`)
   await ((await payload()).db.pool as Pool).query(`drop database if exists ${migratedName}`)
 })
 
@@ -68,5 +73,33 @@ describe('the production migrations', () => {
     }
     const tables = (await migrated.query(`select tablename from pg_tables where schemaname = 'public'`)).rows.map((row) => row.tablename)
     expect(tables).toEqual(expect.arrayContaining(['projects', 'articles', 'partners', 'faq', 'messages', 'media', 'users']))
+  })
+
+  it('keep the texts from before the site had languages as the English ones', async () => {
+    const p = await payload()
+    const main = p.db.pool as Pool
+    await main.query(`drop database if exists ${contentName}`)
+    await main.query(`create database ${contentName}`)
+    const url = new URL(process.env.DATABASE_URL!)
+    url.pathname = `/${contentName}`
+    const pool = new p.db.pg!.Pool({ connectionString: url.toString() })
+    withContent = pool as unknown as Pool
+    const db = drizzle({ client: pool })
+    const run = (list: typeof migrations) => list.reduce((before, m) => before.then(() => m.up({ db, payload: p, req: {} as PayloadRequest } as never)), Promise.resolve())
+    const languages = migrations.findIndex((m) => m.name.endsWith('_languages'))
+
+    await run(migrations.slice(0, languages))
+    await withContent.query(`
+      insert into media (id, alt) values (7, 'A cold store');
+      insert into articles (id, slug, published_at, title, summary, content, seo_title) values (3, 'news', now(), 'News', 'Short', '{"root":1}', 'SEO');
+      insert into projects (id, slug, completed_at, cover_id, title, summary, client, location, seo_description) values (5, 'store', now(), 7, 'Store', 'Cold', 'Zagros', 'Erbil', 'About');
+      insert into faq (id, question, answer) values (9, 'Why?', 'Because')`)
+    await run(migrations.slice(languages))
+
+    const rows = async (table: string) => (await withContent!.query(`select * from ${table}_locales`)).rows
+    expect(await rows('media')).toMatchObject([{ _parent_id: 7, _locale: 'en', alt: 'A cold store' }])
+    expect(await rows('articles')).toMatchObject([{ _parent_id: 3, _locale: 'en', title: 'News', summary: 'Short', content: { root: 1 }, seo_title: 'SEO' }])
+    expect(await rows('projects')).toMatchObject([{ _parent_id: 5, _locale: 'en', title: 'Store', summary: 'Cold', client: 'Zagros', location: 'Erbil', seo_description: 'About' }])
+    expect(await rows('faq')).toMatchObject([{ _parent_id: 9, _locale: 'en', question: 'Why?', answer: 'Because' }])
   })
 })

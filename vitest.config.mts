@@ -26,11 +26,11 @@ export default defineConfig({
         'src/lib/**',
         'src/app/sitemap.ts',
         'src/app/robots.ts',
-        // A star stands for the route group, whose brackets would otherwise be read as a pattern.
-        'src/app/*/contact/{actions.ts,page.tsx}',
-        'src/app/*/{articles,projects}/**',
-        'src/app/*/{faq,platform}/page.tsx',
-        'src/app/*/page.tsx',
+        // The stars stand for the route group and the language, whose brackets would otherwise be read as a pattern.
+        'src/app/*/*/contact/{actions.ts,page.tsx}',
+        'src/app/*/*/{articles,projects}/**',
+        'src/app/*/*/{faq,platform}/page.tsx',
+        'src/app/*/*/page.tsx',
         'src/components/EntryBody.tsx',
         'src/components/JsonLd.tsx',
         'src/components/admin/DashboardSummary.tsx',

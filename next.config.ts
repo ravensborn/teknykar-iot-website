@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
     { source: '/favicon.ico', destination: '/favicon/favicon.ico', statusCode: 301 },
     ...Object.entries(legacyRedirects).map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
   ],
+  rewrites: async () => ({
+    beforeFiles: [],
+    // A missing file such as /old.php skips src/proxy.ts, so its name would be taken for a language. Real files and pages come first.
+    afterFiles: [{ source: '/:path((?!api/|admin|_next/).*\\..*)', destination: '/en/:path' }],
+    fallback: [],
+  }),
   turbopack: {
     root: path.resolve(dirname),
   },

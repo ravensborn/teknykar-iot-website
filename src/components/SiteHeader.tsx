@@ -1,13 +1,13 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { type FocusEvent as ReactFocusEvent, type MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from 'react'
 
+import { Link, usePathname } from '@/i18n/navigation'
+import { localeMeta, routing } from '@/i18n/routing'
 import { services } from '@/lib/services'
-import { site } from '@/lib/site'
+import { localePath, site } from '@/lib/site'
 
 import { ChevronDown, Close, Menu } from './Icons'
 
@@ -17,6 +17,7 @@ type NavEntry = NavItem & { items?: NavItem[] }
 /** `lists` says which lists have something in them; the menu leaves out empty ones. */
 export function SiteHeader({ lists }: { lists: { projects: boolean; articles: boolean } }) {
   const t = useTranslations()
+  const locale = useLocale()
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   // The desktop dropdown opened by a click or tap. Hover opens them too, but touch screens have no hover.
@@ -83,19 +84,33 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
   const topLink = (href: string) =>
     `flex h-20 items-center gap-1 border-b-3 pt-[3px] font-medium text-ink hover:text-link ${inSection(href) ? 'border-brand' : 'border-transparent'}`
 
+  // Plain links: a new language loads the page again with its own text direction.
+  const languages = (className: string) => (
+    <ul aria-label={t('nav.language')} className="flex gap-x-5">
+      {routing.locales.map((l) => (
+        <li key={l}>
+          <a href={localePath(l, pathname)} lang={localeMeta[l].lang} hrefLang={l} aria-current={l === locale ? 'true' : undefined} className={className}>
+            {localeMeta[l].name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+
   return (
     <header className="relative z-30 border-b border-line bg-white">
       <div className="hidden bg-ink text-sm text-white/80 lg:block">
         <div className="wrap flex h-10 items-center justify-between">
           <p>{t('common.hours')}</p>
-          <p className="flex gap-8">
+          <div className="flex gap-8">
             <a href={`mailto:${site.salesEmail}`} className="flex h-10 items-center hover:text-white">
               {site.salesEmail}
             </a>
-            <a href={`tel:${site.phone}`} className="flex h-10 items-center hover:text-white">
+            <a href={`tel:${site.phone}`} dir="ltr" className="flex h-10 items-center hover:text-white">
               {site.phoneLabel}
             </a>
-          </p>
+            {languages('flex h-10 items-center hover:text-white aria-[current]:font-medium aria-[current]:text-white')}
+          </div>
         </div>
       </div>
 
@@ -118,7 +133,7 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
                   <ChevronDown width={16} height={16} />
                 </button>
                 <ul
-                  className={`absolute top-full -left-5 z-40 min-w-64 border border-line bg-white py-2 group-hover:visible ${openGroup === entry.href ? 'visible' : 'invisible'}`}
+                  className={`absolute top-full -start-5 z-40 min-w-64 border border-line bg-white py-2 group-hover:visible ${openGroup === entry.href ? 'visible' : 'invisible'}`}
                 >
                   {entry.items.map((item) => (
                     <li key={item.href}>
@@ -143,7 +158,7 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
         <button
           ref={menuButton}
           type="button"
-          className="-mr-2.5 flex size-11 items-center justify-center text-ink lg:hidden"
+          className="-me-2.5 flex size-11 items-center justify-center text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
@@ -162,6 +177,7 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
           }}
         >
           <nav aria-label={t('nav.main')} className="wrap py-4">
+            <div className="border-b border-line pb-2">{languages('flex min-h-11 items-center text-ink aria-[current]:font-medium aria-[current]:text-link')}</div>
             {nav.map((entry) => (
               <div key={entry.href} className="border-b border-line py-2">
                 {entry.items ? (
@@ -188,7 +204,7 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
               <Link href="/contact" className="btn-primary">
                 {t('nav.contact')}
               </Link>
-              <a href={`tel:${site.phone}`} className="flex min-h-11 items-center font-medium text-ink">
+              <a href={`tel:${site.phone}`} dir="ltr" className="flex min-h-11 items-center font-medium text-ink">
                 {site.phoneLabel}
               </a>
             </div>

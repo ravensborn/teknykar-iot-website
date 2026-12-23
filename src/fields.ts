@@ -33,7 +33,7 @@ export const seoField: Field = {
   label: 'SEO (optional)',
   admin: { description: 'Leave empty to use the title and summary' },
   fields: [
-    { name: 'title', type: 'text' },
-    { name: 'description', type: 'textarea' },
+    { name: 'title', type: 'text', localized: true },
+    { name: 'description', type: 'textarea', localized: true },
   ],
 }

@@ -28,7 +28,7 @@ export function ReadingsPanel() {
         </div>
         <dl className="grid sm:grid-cols-3">
           {tiles.map((tile, i) => (
-            <div key={tile.label} className={`py-4 sm:py-5 ${i ? 'border-t border-line sm:border-t-0 sm:border-l sm:pl-5' : ''}`}>
+            <div key={tile.label} className={`py-4 sm:py-5 ${i ? 'border-t border-line sm:border-t-0 sm:border-s sm:ps-5' : ''}`}>
               <dt className="text-sm text-muted">{tile.label}</dt>
               <dd className="mt-1 text-2xl font-medium text-ink tabular-nums">{tile.value}</dd>
               <dd className={`mt-1 text-sm font-medium ${i === tiles.length - 1 ? 'text-link' : 'text-ok'}`}>{tile.state}</dd>

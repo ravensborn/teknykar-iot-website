@@ -96,10 +96,10 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ku' | 'ar') | ('en' | 'ku' | 'ar')[];
   globals: {};
   globalsSelect: {};
-  locale: null;
+  locale: 'en' | 'ku' | 'ar';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -138,6 +138,7 @@ export interface Message {
   phone?: string | null;
   topic?: ('project' | 'platform' | 'sensors' | 'support' | 'other') | null;
   message: string;
+  language?: ('en' | 'ku' | 'ar') | null;
   read?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -444,6 +445,7 @@ export interface MessagesSelect<T extends boolean = true> {
   phone?: T;
   topic?: T;
   message?: T;
+  language?: T;
   read?: T;
   updatedAt?: T;
   createdAt?: T;

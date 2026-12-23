@@ -40,6 +40,7 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
+      localized: true,
     },
   ],
   // Images are converted to WebP, at most 2000 px on the longer side.

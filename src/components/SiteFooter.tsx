@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
-import Link from 'next/link'
 
+import { Link } from '@/i18n/navigation'
 import { services } from '@/lib/services'
 import { site } from '@/lib/site'
 
@@ -35,7 +35,7 @@ export async function SiteFooter({ lists }: { lists: { projects: boolean; articl
   return (
     <footer className="bg-surface text-sm">
       <div className="wrap grid grid-cols-2 gap-x-4 gap-y-10 py-14 sm:gap-x-8 lg:grid-cols-12">
-        <div className="col-span-2 lg:col-span-4 lg:pr-10">
+        <div className="col-span-2 lg:col-span-4 lg:pe-10">
           <Image src="/images/logo-light.svg" alt={site.name} width={1034} height={160} unoptimized className="h-auto w-44" />
           <p className="mt-5 max-w-xs leading-relaxed">{t('footer.about')}</p>
           <ul className="mt-4 flex flex-wrap gap-x-5">
@@ -66,7 +66,7 @@ export async function SiteFooter({ lists }: { lists: { projects: boolean; articl
           <h2 className="mb-2 font-sans font-medium text-base text-ink">{t('footer.contact')}</h2>
           <ul>
             <li>
-              <a href={`tel:${site.phone}`} className={link}>
+              <a href={`tel:${site.phone}`} dir="ltr" className={link}>
                 {site.phoneLabel}
               </a>
             </li>

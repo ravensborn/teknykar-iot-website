@@ -18,10 +18,16 @@ if (process.env.S3_BUCKET) throw new Error('Tests must not run with S3_BUCKET se
 
 // The contact form reads the visitor's address from the request headers; tests set them through `visitor`.
 vi.mock('next/headers', () => ({ headers: async () => new Headers(visitor.headers) }))
-// Outside Next.js the texts have no request to come from; this reads the same file for the server parts.
+// Outside Next.js there is no address to take the language from; tests set it through `visitor`.
 vi.mock('next-intl/server', async () => {
-  const [{ createTranslator }, { default: messages }] = await Promise.all([import('next-intl'), import('@/messages/en.json')])
-  return { getTranslations: async (namespace?: string) => createTranslator({ locale: 'en', messages, namespace } as never) }
+  const { createTranslator } = await import('next-intl')
+  return {
+    getLocale: async () => visitor.locale,
+    getTranslations: async (namespace?: string) => {
+      const { default: messages } = await import(`../../src/messages/${visitor.locale}.json`)
+      return createTranslator({ locale: visitor.locale, messages, namespace } as never)
+    },
+  }
 })
 
 beforeEach(() => {

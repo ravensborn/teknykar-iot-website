@@ -26,6 +26,25 @@
   --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* The Arabic font draws the Kurdish and Arabic pages, and the names of those languages in the English menu. */
+[lang='ckb'],
+[lang='ar'] {
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  font-family: var(--font-sans);
+}
+
+/* Kurdish and Arabic letters join up, so they can't be pulled together, and they need more room between lines. */
+html[dir='rtl'] {
+  --tracking-tight: 0;
+  --text-3xl--line-height: 1.4;
+  --text-4xl--line-height: 1.4;
+}
+
+html[dir='rtl'] body {
+  line-height: 1.75;
+}
+
 @layer base {
   h1,
   h2 {

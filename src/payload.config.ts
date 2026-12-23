@@ -29,6 +29,16 @@ export default buildConfig({
       beforeDashboard: ['@/components/admin/DashboardSummary#DashboardSummary'],
     },
   },
+  // Staff pick the language at the top of the admin. A text without a translation shows in English on the site.
+  localization: {
+    locales: [
+      { code: 'en', label: 'English' },
+      { code: 'ku', label: 'Kurdish', rtl: true, fallbackLocale: 'en' },
+      { code: 'ar', label: 'Arabic', rtl: true, fallbackLocale: 'en' },
+    ],
+    defaultLocale: 'en',
+    fallback: true,
+  },
   collections: [Messages, Projects, Articles, Partners, Faq, Media, Users],
   endpoints: [seedEndpoint],
   editor: lexicalEditor({

@@ -21,8 +21,9 @@ export const ChevronDown = (p: IconProps) => (
   </svg>
 )
 
+/** Points the way the text runs: to the left in Kurdish and Arabic. */
 export const ArrowRight = (p: IconProps) => (
-  <svg {...base(p)}>
+  <svg {...base(p)} className={`rtl:rotate-180 ${p.className ?? ''}`}>
     <path d="M5 12h14m0 0-6-6m6 6-6 6" />
   </svg>
 )

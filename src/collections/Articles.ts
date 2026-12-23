@@ -14,7 +14,7 @@ export const Articles: CollectionConfig = {
   access: { ...staffContent, read: publicUnlessHidden },
   defaultSort: '-publishedAt',
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, localized: true },
     slugField('The address of the article, e.g. planning-an-iot-project'),
     {
       name: 'publishedAt',
@@ -26,8 +26,8 @@ export const Articles: CollectionConfig = {
     },
     hiddenField,
     { name: 'cover', type: 'upload', relationTo: 'media' },
-    { name: 'summary', type: 'textarea', maxLength: 300 },
-    { name: 'content', type: 'richText' },
+    { name: 'summary', type: 'textarea', localized: true, maxLength: 300 },
+    { name: 'content', type: 'richText', localized: true },
     seoField,
   ],
 }
@@ -44,7 +44,7 @@ export const Projects: CollectionConfig = {
   access: { ...staffContent, read: publicUnlessHidden },
   defaultSort: '-completedAt',
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, localized: true },
     slugField('The address of the project, e.g. cold-store-monitoring-erbil'),
     {
       name: 'completedAt',
@@ -55,11 +55,11 @@ export const Projects: CollectionConfig = {
       admin: { position: 'sidebar', date: { pickerAppearance: 'monthOnly', displayFormat: 'MMMM yyyy' } },
     },
     hiddenField,
-    { name: 'client', type: 'text', admin: { description: 'Leave empty if the client should not be named' } },
-    { name: 'location', type: 'text', admin: { description: 'e.g. Erbil' } },
+    { name: 'client', type: 'text', localized: true, admin: { description: 'Leave empty if the client should not be named' } },
+    { name: 'location', type: 'text', localized: true, admin: { description: 'e.g. Erbil' } },
     { name: 'cover', type: 'upload', relationTo: 'media', required: true },
-    { name: 'summary', type: 'textarea', required: true, maxLength: 300 },
-    { name: 'content', type: 'richText' },
+    { name: 'summary', type: 'textarea', localized: true, required: true, maxLength: 300 },
+    { name: 'content', type: 'richText', localized: true },
     seoField,
   ],
 }

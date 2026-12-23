@@ -2,6 +2,7 @@ import { readdir } from 'fs/promises'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { articles, faq, partners } from '../seed/content'
+import { translations } from '../seed/translations'
 import { call } from './support/api'
 import { payload, resetDatabase, uploadFolder } from './support/db'
 
@@ -85,6 +86,24 @@ describe('a seeded site', () => {
       expect(article).toMatchObject({ title: seeded.title, summary: seeded.summary, publishedAt: seeded.publishedAt, hidden: false, cover: { mimeType: 'image/webp' } })
       const blocks = article.content!.root.children as unknown as { type: string; children: { text: string }[] }[]
       expect(blocks.map((b) => `${b.type === 'heading' ? '## ' : ''}${b.children[0].text}`)).toEqual(seeded.content)
+    }
+  })
+
+  it.each(['ku', 'ar'] as const)('has the whole FAQ and every article in %s too', async (locale) => {
+    const p = await payload()
+    const own = { locale, fallbackLocale: false, pagination: false } as const
+    const { faq: questions, articles: texts } = translations[locale]
+
+    expect((await p.find({ collection: 'faq', ...own })).docs.map((d) => ({ question: d.question, answer: d.answer }))).toEqual(questions)
+    expect(questions).toHaveLength(faq.length)
+    const { docs } = await p.find({ collection: 'articles', ...own, depth: 1 })
+    for (const { slug, content } of articles) {
+      const article = docs.find((d) => d.slug === slug)!
+      expect(article).toMatchObject({ title: texts[slug].title, summary: texts[slug].summary, cover: { alt: texts[slug].title }, content: { root: { direction: 'rtl' } } })
+      const blocks = article.content!.root.children as unknown as { type: string; children: { text: string }[] }[]
+      expect(blocks.map((b) => `${b.type === 'heading' ? '## ' : ''}${b.children[0].text}`)).toEqual(texts[slug].content)
+      // The same headings and paragraphs as in English, in the same places.
+      expect(texts[slug].content.map((t) => t.startsWith('## '))).toEqual(content.map((t) => t.startsWith('## ')))
     }
   })
 
