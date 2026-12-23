@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations('services.items')
   return pageMetadata({
     path: `/services/${slug}`,
-    title: t(`${slug}.title`),
+    title: t(`${slug}.metaTitle`),
     description: t(`${slug}.metaDescription`),
     image: `/images/services/${slug}.webp`,
   })

@@ -36,10 +36,12 @@ export default async function HomePage() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Organization',
+          // A company with an office people can visit, so search engines can show its address and hours.
+          '@type': 'LocalBusiness',
           name: site.name,
           url: site.url,
           logo: `${site.url}/favicon/icon-512x512.png`,
+          image: `${site.url}/images/og-default.jpg`,
           email: site.infoEmail,
           telephone: site.phone,
           address: {
@@ -49,6 +51,13 @@ export default async function HomePage() {
             addressLocality: 'Erbil',
             addressRegion: 'Kurdistan Region',
             addressCountry: 'IQ',
+          },
+          // The same hours as common.hours in src/messages/en.json.
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+            opens: '09:00',
+            closes: '17:00',
           },
           sameAs: Object.values(site.socials),
         }}

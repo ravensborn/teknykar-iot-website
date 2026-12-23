@@ -82,6 +82,7 @@
     "items": {
       "consulting": {
         "title": "IoT consulting",
+        "metaTitle": "IoT consulting and project planning in Erbil",
         "summary": "We visit the site, find out what is worth measuring, and write a plan with devices, coverage and cost.",
         "metaDescription": "IoT consulting in Erbil: a site visit, a clear plan with devices and costs, and a small trial before you invest.",
         "lead": "Most IoT projects that fail were never planned: the wrong sensor, a dead spot in the building, or data nobody needed. We start with the decision you want to make and work back to the device.",
@@ -99,6 +100,7 @@
       },
       "sensors": {
         "title": "Sensors and integration",
+        "metaTitle": "IoT sensor selection and installation",
         "summary": "We choose sensors that suit the place and the job, then connect them to the systems you already use.",
         "metaDescription": "Choosing and installing IoT sensors for temperature, humidity, motion, air quality, energy and water, connected to the systems you already use.",
         "lead": "A sensor for a cold room is not the sensor for a dusty yard. We pick devices from manufacturers we work with, match them to heat, dust, water and distance, and bring their readings into one place.",
@@ -116,6 +118,7 @@
       },
       "connectivity": {
         "title": "Connectivity",
+        "metaTitle": "LoRaWAN, Wi-Fi and mobile networks for IoT",
         "summary": "We design the network that carries your readings: LoRaWAN, Wi-Fi, mobile, or a mix of them.",
         "metaDescription": "LoRaWAN, Wi-Fi and mobile networks for IoT devices, designed and installed by Teknykar for buildings, factories and remote sites in Iraq.",
         "lead": "A reading is only useful if it arrives. We design a network for the distance, the walls and the power supply on your site, and plan for the hours when the internet or the electricity is down.",
@@ -133,6 +136,7 @@
       },
       "development": {
         "title": "Custom development",
+        "metaTitle": "Custom IoT devices, firmware and software",
         "summary": "When no ready-made product fits, we design the device, write the firmware and build the software.",
         "metaDescription": "Custom IoT development in Erbil: prototypes, firmware, dashboards, mobile apps and integrations, from first idea to working system.",
         "lead": "Sometimes the machine is unusual, the protocol is old, or the report your manager wants does not exist. We build the missing piece and connect it to the rest.",
@@ -150,6 +154,7 @@
       },
       "security": {
         "title": "IoT security",
+        "metaTitle": "IoT security checks and monitoring",
         "summary": "We check connected devices and networks for weak points, fix them, and keep watch.",
         "metaDescription": "Security for IoT devices and networks: vulnerability assessment, network separation, encrypted connections and monitoring by Teknykar.",
         "lead": "Every connected device is a door into your network. We find the ones left open, such as default passwords, old firmware and cameras on the office Wi-Fi, and close them.",
@@ -167,6 +172,7 @@
       },
       "training": {
         "title": "Training and support",
+        "metaTitle": "IoT training and support in Erbil",
         "summary": "We teach your team to run the system themselves, and help when something goes wrong.",
         "metaDescription": "IoT training and support in Erbil: hands-on workshops for operators and technicians, plus help after your system goes live.",
         "lead": "A system that only its installer understands will not last. We train the people who will use it every day, on their own equipment, and stay available afterwards.",
@@ -185,7 +191,7 @@
     }
   },
   "platform": {
-    "metaTitle": "Teknykar platform: IoT dashboards, alerts and mobile app",
+    "metaTitle": "IoT platform: dashboards, alerts and mobile app",
     "metaDescription": "See live readings from all your sensors on one dashboard, get alerts, and control equipment from the web or your phone. Monthly packages from Teknykar.",
     "title": "The Teknykar platform",
     "intro": "One place for the readings, history and alerts from all your sensors, on the web and on your phone.",
