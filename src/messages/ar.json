@@ -25,8 +25,7 @@
     "readMore": "اقرأ المزيد",
     "previous": "الأحدث",
     "next": "الأقدم",
-    "page": "الصفحة {page} من {total}",
-    "englishOnly": "هذه الصفحة متاحة باللغة الإنجليزية فقط حاليًا."
+    "page": "الصفحة {page} من {total}"
   },
   "home": {
     "metaTitle": "Teknykar IoT: حساسات وشبكات ومراقبة في أربيل",

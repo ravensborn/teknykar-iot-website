@@ -25,8 +25,7 @@
     "readMore": "زیاتر بخوێنەرەوە",
     "previous": "نوێتر",
     "next": "کۆنتر",
-    "page": "پەڕەی {page} لە {total}",
-    "englishOnly": "ئەم پەڕەیە بۆ ئێستا تەنها بە ئینگلیزی بەردەستە."
+    "page": "پەڕەی {page} لە {total}"
   },
   "home": {
     "metaTitle": "Teknykar IoT: سێنسەر، تۆڕ و چاودێری لە هەولێر",

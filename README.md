@@ -11,7 +11,7 @@ The site has no store and sends no email: contact messages appear in the admin.
   Add `npm run test:coverage` for the coverage table, or `npm run typecheck` to check the types.
 - `docker-compose.prod.yml`: production on Dokploy.
 
-Fixed page texts are in `src/messages`, one file per language, the legal pages in `src/content/legal`, and the colours in `src/app/(frontend)/globals.css`.
+Fixed page texts are in `src/messages`, one file per language, the legal pages in `src/content/legal` in the same way, and the colours in `src/app/(frontend)/globals.css`.
 Projects, articles, partners and the FAQ are managed in the admin. Projects and Articles join the menu once something is published in them.
 Their texts have a version per language, chosen at the top of the admin; a text without a translation shows in English.
 

@@ -12,6 +12,7 @@ import PlatformPage from '@/app/(frontend)/[locale]/platform/page'
 import PrivacyPage, { generateMetadata as privacyMetadata } from '@/app/(frontend)/[locale]/privacy/page'
 import ProjectPage, { generateMetadata as projectMetadata } from '@/app/(frontend)/[locale]/projects/[slug]/page'
 import ProjectsPage from '@/app/(frontend)/[locale]/projects/page'
+import TermsPage, { generateMetadata as termsMetadata } from '@/app/(frontend)/[locale]/terms/page'
 import WhyPage from '@/app/(frontend)/[locale]/why-iot/page'
 import { publishedLists } from '@/lib/data'
 import { legacyRedirects } from '@/lib/legacyRedirects'
@@ -291,15 +292,17 @@ describe('the Kurdish and Arabic pages', () => {
     expect((await articleMetadata(slug('lorawan'))).alternates).toEqual({ canonical: '/articles/lorawan', languages: undefined })
   })
 
-  it('show the legal pages in English with a note that says so', async () => {
-    for (const locale of ['ku', 'ar'] as const) {
-      visitor.locale = locale
-      const page = await html(PrivacyPage())
-      expect(page).toContain(messages[locale].common.englishOnly)
-      expect(page).toMatch(/<article lang="en" dir="ltr"/)
-      expect((await privacyMetadata()).alternates?.canonical).toBe('/privacy')
+  it('show the legal pages in their own language, with every section and address of the English text', async () => {
+    for (const [page, metadata, path] of [[PrivacyPage, privacyMetadata, '/privacy'], [TermsPage, termsMetadata, '/terms']] as const) {
+      const parts = async () => (await html(page())).split('<article')[1].match(/<(h2|p|li|ul)\b|mailto:[^"]+/g)
+      visitor.locale = 'en'
+      const english = await parts()
+      for (const [locale, letter] of [['ku', 'ە'], ['ar', 'ة']] as const) {
+        visitor.locale = locale
+        expect(await parts()).toEqual(english)
+        expect((await html(page())).split('<article')[1]).toContain(letter)
+        expect((await metadata()).alternates?.canonical).toBe(`/${locale}${path}`)
+      }
     }
-    visitor.locale = 'en'
-    expect(await html(PrivacyPage())).not.toContain(en.common.englishOnly)
   })
 })

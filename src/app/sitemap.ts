@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 import { type Locale, routing } from '@/i18n/routing'
 import { entryIndex, faqLanguages, listLanguages } from '@/lib/data'
 import { services } from '@/lib/services'
-import { languageLinks, legalLanguages, localePath, site } from '@/lib/site'
+import { languageLinks, localePath, site } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +16,8 @@ const fixedPages = [
   '/why-iot',
   '/about',
   '/contact',
+  '/privacy',
+  '/terms',
 ]
 
 /** One entry for each language a page is written in, each naming the others as the page itself does. */
@@ -38,7 +40,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...fixedPages.flatMap((path) => entry(path, routing.locales)),
     ...entry('/faq', await faqLanguages()),
-    ...['/privacy', '/terms'].flatMap((path) => entry(path, legalLanguages)),
     ...(await list('projects')),
     ...(await list('articles')),
   ]

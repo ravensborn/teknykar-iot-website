@@ -110,13 +110,13 @@ describe('the sitemap', () => {
     expect(new Set(all).size).toBe(all.length)
   })
 
-  it('lists the fixed pages in all three languages, each naming the others, and the legal pages only in English', async () => {
+  it('lists the fixed pages in all three languages, each naming the others', async () => {
     const all = await sitemap()
     const about = { languages: { en: `${site}/about`, ku: `${site}/ku/about`, ar: `${site}/ar/about`, 'x-default': `${site}/about` } }
 
     expect(all.filter((e) => e.url.endsWith('/about'))).toMatchObject([{ url: `${site}/about`, alternates: about }, { url: `${site}/ku/about`, alternates: about }, { url: `${site}/ar/about`, alternates: about }])
     expect(all.map((e) => e.url)).toEqual(expect.arrayContaining([site, `${site}/ku`, `${site}/ar`]))
-    expect(all.filter((e) => /\/(privacy|terms)$/.test(e.url)).map((e) => [e.url, e.alternates])).toEqual([[`${site}/privacy`, undefined], [`${site}/terms`, undefined]])
+    expect(all.filter((e) => /\/(privacy|terms)$/.test(e.url)).map((e) => e.url.replace(site, ''))).toEqual(['/privacy', '/ku/privacy', '/ar/privacy', '/terms', '/ku/terms', '/ar/terms'])
   })
 
   it('lists an article or the FAQ in Kurdish and Arabic only once it is translated', async () => {

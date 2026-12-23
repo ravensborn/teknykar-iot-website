@@ -21,9 +21,6 @@ export const site = {
   },
 }
 
-/** The languages the privacy policy and the terms are written in. Other languages show the English text with a note. */
-export const legalLanguages: readonly Locale[] = ['en']
-
 /** The path of a page in a language: English at the root, the others under /ku or /ar. */
 export function localePath(locale: Locale, path: string) {
   if (locale === routing.defaultLocale) return path
