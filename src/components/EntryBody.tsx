@@ -1,8 +1,14 @@
-import { RichText } from '@payloadcms/richtext-lexical/react'
+import { LinkJSXConverter, RichText } from '@payloadcms/richtext-lexical/react'
 import Image from 'next/image'
 
 import { imageUrl } from '@/lib/data'
 import type { Article, Project } from '@/payload-types'
+
+/** The address of an article or project linked from a text, or its list when it is hidden or deleted. */
+function linkedEntry({ relationTo, value }: { relationTo: string; value: unknown }) {
+  const entry = value as Article | Project | null
+  return entry?.slug && !entry.hidden ? `/${relationTo}/${entry.slug}` : `/${relationTo}`
+}
 
 /** The cover, summary and text of an article or a project. */
 export function EntryBody({ entry, aside }: { entry: Article | Project; aside: React.ReactNode }) {
@@ -29,6 +35,10 @@ export function EntryBody({ entry, aside }: { entry: Article | Project; aside: R
           {entry.content && (
             <RichText
               data={entry.content}
+              converters={({ defaultConverters }) => ({
+                ...defaultConverters,
+                ...LinkJSXConverter({ internalDocToHref: ({ linkNode }) => linkedEntry(linkNode.fields.doc!) }),
+              })}
               className="prose prose-lg mt-8 max-w-none text-body prose-headings:font-semibold prose-headings:text-ink prose-a:text-link prose-strong:text-ink"
             />
           )}

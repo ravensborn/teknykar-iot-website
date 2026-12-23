@@ -12,7 +12,9 @@ export type ContactState = {
   values?: Record<Field | 'phone', string> & { topic: ContactTopic }
 }
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// The same rule as Payload's email field, which refuses to save anything else. 254 characters is the longest a real address can be.
+const emailPattern =
+  /^(?=.{1,254}$)(?!.*\.\.)[\w!#$%&'*+/=?^`{|}~-](?:[\w!#$%&'*+/=?^`{|}~.-]*[\w!#$%&'*+/=?^`{|}~-])?@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/i
 
 export async function sendMessage(_prev: ContactState, form: FormData): Promise<ContactState> {
   const value = (key: string) => String(form.get(key) ?? '').trim()
@@ -44,7 +46,6 @@ export async function sendMessage(_prev: ContactState, form: FormData): Promise<
       data: {
         ...values,
         name: values.name.slice(0, 200),
-        email: values.email.slice(0, 200),
         phone: values.phone.slice(0, 50),
         message: values.message.slice(0, 5000),
       },

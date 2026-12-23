@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto'
 import path from 'path'
-import type { CollectionBeforeOperationHook, CollectionConfig } from 'payload'
+import type { CollectionBeforeDeleteHook, CollectionBeforeOperationHook, CollectionConfig } from 'payload'
+import { APIError } from 'payload'
 
 import { staffContent } from '../access'
 
@@ -16,11 +17,24 @@ const renameToUUID: CollectionBeforeOperationHook = ({ operation, req }) => {
   }
 }
 
+/**
+ * Projects and partners must have their picture, so it can't be deleted from under them. Payload erases
+ * the files before the record, so without this check the page would be left with a broken picture.
+ */
+const keepRequiredPictures: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  const [projects, partners] = await Promise.all([
+    req.payload.find({ collection: 'projects', where: { cover: { equals: id } }, limit: 1, depth: 0, req }),
+    req.payload.find({ collection: 'partners', where: { logo: { equals: id } }, limit: 1, depth: 0, req }),
+  ])
+  const user = projects.docs[0] ? `project "${projects.docs[0].title}"` : partners.docs[0] && `partner "${partners.docs[0].name}"`
+  if (user) throw new APIError(`The ${user} uses this picture. Give it another picture first.`, 409, null, true)
+}
+
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Content', useAsTitle: 'alt' },
   access: staffContent,
-  hooks: { beforeOperation: [renameToUUID] },
+  hooks: { beforeOperation: [renameToUUID], beforeDelete: [keepRequiredPictures] },
   fields: [
     {
       name: 'alt',
