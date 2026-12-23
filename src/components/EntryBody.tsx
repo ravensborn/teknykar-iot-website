@@ -30,7 +30,8 @@ export function EntryBody({ entry, aside }: { entry: Article | Project; aside: R
       )}
       <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-3">{aside}</div>
-        <div className="lg:col-span-8 lg:col-start-5">
+        {/* wrap-anywhere: a long web address in the text would otherwise make a phone scroll sideways. */}
+        <div className="wrap-anywhere lg:col-span-8 lg:col-start-5">
           {entry.summary && <p className="text-xl leading-relaxed text-ink">{entry.summary}</p>}
           {entry.content && (
             <RichText

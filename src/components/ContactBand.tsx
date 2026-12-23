@@ -19,7 +19,7 @@ export async function ContactBand() {
             {t('contactBand.button')}
           </Link>
           <p>
-            <a href={`tel:${site.phone}`} className="inline-block py-1 text-xl font-medium text-white hover:text-brand-light">
+            <a href={`tel:${site.phone}`} className="-my-1 inline-block py-2 text-xl font-medium text-white hover:text-brand-light">
               {site.phoneLabel}
             </a>
             <span className="block text-sm">{t('common.hours')}</span>

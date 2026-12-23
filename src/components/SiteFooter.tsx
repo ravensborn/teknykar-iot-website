@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { services } from '@/lib/services'
 import { site } from '@/lib/site'
 
-const link = 'inline-block py-2 hover:text-link hover:underline underline-offset-4'
+const link = 'inline-block py-2.5 hover:text-link hover:underline underline-offset-4'
 
 export async function SiteFooter({ lists }: { lists: { projects: boolean; articles: boolean } }) {
   const t = await getTranslations()
@@ -34,7 +34,7 @@ export async function SiteFooter({ lists }: { lists: { projects: boolean; articl
 
   return (
     <footer className="bg-surface text-sm">
-      <div className="wrap grid gap-x-8 grid-cols-2 gap-y-10 py-14 lg:grid-cols-12">
+      <div className="wrap grid grid-cols-2 gap-x-4 gap-y-10 py-14 sm:gap-x-8 lg:grid-cols-12">
         <div className="col-span-2 lg:col-span-4 lg:pr-10">
           <Image src="/images/logo-light.svg" alt={site.name} width={1034} height={160} unoptimized className="h-auto w-44" />
           <p className="mt-5 max-w-xs leading-relaxed">{t('footer.about')}</p>
@@ -76,7 +76,7 @@ export async function SiteFooter({ lists }: { lists: { projects: boolean; articl
               </a>
             </li>
           </ul>
-          <p className="py-2 leading-relaxed">{t('common.address')}</p>
+          <p className="py-2.5 leading-relaxed">{t('common.address')}</p>
         </div>
       </div>
       <div className="wrap">

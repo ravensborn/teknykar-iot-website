@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useActionState } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 
 import { type ContactTopic, contactTopics } from '@/lib/contactTopics'
 
@@ -15,10 +15,19 @@ const labelClass = 'block font-medium text-ink'
 export function ContactForm({ topic }: { topic: ContactTopic }) {
   const t = useTranslations('contact.form')
   const [state, action, pending] = useActionState<ContactState, FormData>(sendMessage, { status: 'idle' })
+  const form = useRef<HTMLFormElement>(null)
+  const thanks = useRef<HTMLParagraphElement>(null)
+
+  // The answer appears above the button, often off a phone's screen: go to the first field to correct, or to the thank-you text.
+  useEffect(() => {
+    const field = form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')
+    field?.focus({ preventScroll: true })
+    ;(field?.closest('label') ?? thanks.current)?.scrollIntoView({ block: 'center' })
+  }, [state])
 
   if (state.status === 'sent') {
     return (
-      <p role="status" className="border-l-3 border-ok bg-surface p-6 text-lg font-medium text-ink">
+      <p ref={thanks} role="status" className="border-l-3 border-ok bg-surface p-6 text-lg font-medium text-ink">
         {t('sent')}
       </p>
     )
@@ -42,7 +51,7 @@ export function ContactForm({ topic }: { topic: ContactTopic }) {
   const problem = { invalid: 'check', limited: 'limit', failed: 'failed', idle: null }[state.status] as 'check' | 'limit' | 'failed' | null
 
   return (
-    <form action={action} noValidate className="space-y-5">
+    <form ref={form} action={action} noValidate className="space-y-5">
       {/* Hidden from people; bots that fill it are ignored. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 

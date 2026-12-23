@@ -38,7 +38,7 @@ export default async function FaqPage() {
                 <h2 className="font-sans text-lg font-medium text-ink group-hover:text-link">{item.question}</h2>
                 <ChevronDown className="shrink-0 text-link group-open:rotate-180" />
               </summary>
-              <p className="max-w-3xl pb-7 leading-relaxed whitespace-pre-line">{item.answer}</p>
+              <p className="max-w-3xl pb-7 leading-relaxed wrap-anywhere whitespace-pre-line">{item.answer}</p>
             </details>
           ))}
         </div>

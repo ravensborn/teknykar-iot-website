@@ -89,10 +89,10 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
         <div className="wrap flex h-10 items-center justify-between">
           <p>{t('common.hours')}</p>
           <p className="flex gap-8">
-            <a href={`mailto:${site.salesEmail}`} className="hover:text-white">
+            <a href={`mailto:${site.salesEmail}`} className="flex h-10 items-center hover:text-white">
               {site.salesEmail}
             </a>
-            <a href={`tel:${site.phone}`} className="hover:text-white">
+            <a href={`tel:${site.phone}`} className="flex h-10 items-center hover:text-white">
               {site.phoneLabel}
             </a>
           </p>
@@ -100,7 +100,7 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
       </div>
 
       <div className="wrap flex h-18 items-center justify-between gap-6 lg:h-20">
-        <Link href="/" className="shrink-0" aria-label={`${site.name}, ${t('nav.home')}`}>
+        <Link href="/" className="flex h-11 shrink-0 items-center" aria-label={`${site.name}, ${t('nav.home')}`}>
           <Image src="/images/logo-light.svg" alt="" width={1034} height={160} priority unoptimized className="h-7 w-auto lg:h-8" />
         </Link>
 
@@ -156,7 +156,7 @@ export function SiteHeader({ lists }: { lists: { projects: boolean; articles: bo
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-y border-line bg-white lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-y border-line bg-white lg:hidden"
           onClick={(e) => {
             if ((e.target as HTMLElement).closest('a')) setOpen(false)
           }}

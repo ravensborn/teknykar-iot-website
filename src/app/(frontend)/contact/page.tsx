@@ -18,7 +18,7 @@ export default async function ContactPage({ searchParams }: Props) {
   const { topic } = await searchParams
   const t = await getTranslations('contact')
   const tCommon = await getTranslations('common')
-  const link = 'inline-block py-1 text-link underline decoration-link/30 underline-offset-4 hover:decoration-link'
+  const link = '-my-1 inline-block py-2 text-link underline decoration-link/30 underline-offset-4 hover:decoration-link'
 
   const details = [
     { label: t('phone'), value: <a href={`tel:${site.phone}`} className={link}>{site.phoneLabel}</a> },
