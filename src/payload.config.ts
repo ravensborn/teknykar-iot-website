@@ -11,7 +11,7 @@ import { migrations } from './migrations'
 import { storagePrefix } from './storage'
 
 import { Articles, Projects } from './collections/Articles'
-import { Faq, Messages, Packages, Partners } from './collections/Content'
+import { Faq, Messages, Partners } from './collections/Content'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 
@@ -29,7 +29,7 @@ export default buildConfig({
       beforeDashboard: ['@/components/admin/DashboardSummary#DashboardSummary'],
     },
   },
-  collections: [Messages, Projects, Articles, Packages, Partners, Faq, Media, Users],
+  collections: [Messages, Projects, Articles, Partners, Faq, Media, Users],
   endpoints: [seedEndpoint],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [

@@ -67,6 +67,6 @@ describe('the production migrations', () => {
       expect(fromMigrations.rows, what).toEqual(fromCollections.rows)
     }
     const tables = (await migrated.query(`select tablename from pg_tables where schemaname = 'public'`)).rows.map((row) => row.tablename)
-    expect(tables).toEqual(expect.arrayContaining(['projects', 'articles', 'packages', 'partners', 'faq', 'messages', 'media', 'users']))
+    expect(tables).toEqual(expect.arrayContaining(['projects', 'articles', 'partners', 'faq', 'messages', 'media', 'users']))
   })
 })

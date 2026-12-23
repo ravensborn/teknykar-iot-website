@@ -70,7 +70,6 @@ export interface Config {
     messages: Message;
     projects: Project;
     articles: Article;
-    packages: Package;
     partners: Partner;
     faq: Faq;
     media: Media;
@@ -85,7 +84,6 @@ export interface Config {
     messages: MessagesSelect<false> | MessagesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
-    packages: PackagesSelect<false> | PackagesSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     faq: FaqSelect<false> | FaqSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -282,33 +280,6 @@ export interface Article {
   createdAt: string;
 }
 /**
- * Shown on the platform page.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "packages".
- */
-export interface Package {
-  id: number;
-  name: string;
-  summary: string;
-  /**
-   * Leave empty to show "Price on request"
-   */
-  monthlyPrice?: number | null;
-  features?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Lower numbers come first
-   */
-  sortOrder?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * The logos on the home page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -404,10 +375,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'articles';
         value: number | Article;
-      } | null)
-    | ({
-        relationTo: 'packages';
-        value: number | Package;
       } | null)
     | ({
         relationTo: 'partners';
@@ -522,24 +489,6 @@ export interface ArticlesSelect<T extends boolean = true> {
         title?: T;
         description?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "packages_select".
- */
-export interface PackagesSelect<T extends boolean = true> {
-  name?: T;
-  summary?: T;
-  monthlyPrice?: T;
-  features?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
 }

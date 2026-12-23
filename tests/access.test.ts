@@ -18,7 +18,6 @@ let unique = 0
 const sample: Record<string, () => Promise<Record<string, unknown>> | Record<string, unknown>> = {
   projects: async () => ({ title: 'Cold store', slug: `cold-store-${++unique}`, completedAt: '2026-01-01T00:00:00.000Z', summary: 'Monitoring', cover: (await createMedia()).id }),
   articles: () => ({ title: 'What is LoRaWAN', slug: `lorawan-${++unique}`, publishedAt: '2026-01-01T00:00:00.000Z' }),
-  packages: () => ({ name: 'Starter', summary: 'One site' }),
   partners: async () => ({ name: 'Milesight', logo: (await createMedia()).id }),
   faq: () => ({ question: 'How far does it reach?', answer: 'It depends' }),
 }
@@ -33,7 +32,7 @@ const api = async () => {
   }
 }
 
-describe.each(['projects', 'articles', 'packages', 'partners', 'faq'])('content: %s', (collection) => {
+describe.each(['projects', 'articles', 'partners', 'faq'])('content: %s', (collection) => {
   it('is read by anyone and changed only by staff, Editors included', async () => {
     const { editor } = await createStaff()
     const { create, read, update, remove } = await api()
@@ -182,16 +181,6 @@ describe('field rules', () => {
     await expect(createProject({ summary: 's'.repeat(301) })).rejects.toMatchObject(invalid)
   })
 
-  it('takes a package without a price or with a price of 0 or more, and refuses a negative one', async () => {
-    const p = await payload()
-    const add = (monthlyPrice?: number) => p.create({ collection: 'packages', data: { name: 'Starter', summary: 'One site', monthlyPrice } })
-
-    expect((await add()).monthlyPrice ?? null).toBeNull()
-    expect((await add(0)).monthlyPrice).toBe(0)
-    expect((await add(99.99)).monthlyPrice).toBe(99.99)
-    await expect(add(-0.01)).rejects.toMatchObject(invalid)
-  })
-
   it('takes only web addresses as a partner’s website, or none', async () => {
     for (const website of ['https://milesight.com/', 'http://www.netvox.com.tw', '', undefined]) await createPartner({ website })
     for (const website of ['milesight.com', 'javascript:alert(1)', 'ftp://milesight.com', 'https://', 'https://mile sight.com', ' https://milesight.com']) {
@@ -199,15 +188,13 @@ describe('field rules', () => {
     }
   })
 
-  it('lists packages, partners and FAQ by their sort order', async () => {
+  it('lists partners and FAQ by their sort order', async () => {
     const p = await payload()
     for (const sortOrder of [2, 0, 1]) {
-      await p.create({ collection: 'packages', data: { name: `${sortOrder}`, summary: 's', sortOrder } })
       await createPartner({ name: `${sortOrder}`, sortOrder })
       await p.create({ collection: 'faq', data: { question: `${sortOrder}`, answer: 'a', sortOrder } })
     }
 
-    expect((await p.find({ collection: 'packages' })).docs.map((d) => d.name)).toEqual(['0', '1', '2'])
     expect((await p.find({ collection: 'partners' })).docs.map((d) => d.name)).toEqual(['0', '1', '2'])
     expect((await p.find({ collection: 'faq' })).docs.map((d) => d.question)).toEqual(['0', '1', '2'])
   })

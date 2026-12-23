@@ -4,37 +4,6 @@ import { hiddenFromEditors, isAdmin, staffContent } from '../access'
 import { sortOrderField } from '../fields'
 import { contactTopics } from '../lib/contactTopics'
 
-// The platform's monthly packages. Visitors ask about them; nothing is sold on the site.
-export const Packages: CollectionConfig = {
-  slug: 'packages',
-  admin: {
-    useAsTitle: 'name',
-    group: 'Content',
-    description: 'Shown on the platform page.',
-    defaultColumns: ['name', 'monthlyPrice', 'sortOrder'],
-  },
-  access: staffContent,
-  defaultSort: 'sortOrder',
-  fields: [
-    { name: 'name', type: 'text', required: true },
-    { name: 'summary', type: 'textarea', required: true },
-    {
-      name: 'monthlyPrice',
-      label: 'Price per month (US dollars)',
-      type: 'number',
-      min: 0,
-      admin: { description: 'Leave empty to show "Price on request"' },
-    },
-    {
-      name: 'features',
-      type: 'array',
-      labels: { singular: 'Feature', plural: 'Features' },
-      fields: [{ name: 'text', type: 'text', required: true }],
-    },
-    sortOrderField,
-  ],
-}
-
 export const Partners: CollectionConfig = {
   slug: 'partners',
   admin: {

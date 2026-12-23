@@ -216,27 +216,6 @@ describe('the home page', () => {
   })
 })
 
-describe('the platform page', () => {
-  it('shows the packages in their order with their features, and a price only where there is one', async () => {
-    const p = await payload()
-    await p.create({ collection: 'packages', data: { name: 'Big package', summary: 'Everything', sortOrder: 2 } })
-    await p.create({ collection: 'packages', data: { name: 'Small package', summary: 'A little', monthlyPrice: 1234.5, features: [{ text: 'Five sensors' }], sortOrder: 1 } })
-
-    const page = await html(PlatformPage())
-    const [, small, big] = page.split(/<h3[^>]*>(?=(?:Small|Big) package)/)
-
-    expect(small).toMatch(/^Small package/)
-    expect(small).toContain('$1,234.50')
-    expect(small).toContain('Five sensors')
-    expect(big).toMatch(/^Big package/)
-    expect(big).not.toContain('$')
-  })
-
-  it('leaves the packages out while there are none', async () => {
-    expect(await html(PlatformPage())).not.toContain('id="packages"')
-  })
-})
-
 describe('the FAQ page', () => {
   it('shows the questions in their order, also to search engines', async () => {
     const p = await payload()

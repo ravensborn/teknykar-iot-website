@@ -192,7 +192,7 @@
   },
   "platform": {
     "metaTitle": "IoT platform: dashboards, alerts and mobile app",
-    "metaDescription": "See live readings from all your sensors on one dashboard, get alerts, and control equipment from the web or your phone. Monthly packages from Teknykar.",
+    "metaDescription": "See live readings from all your sensors on one dashboard, get alerts, and control equipment from the web or your phone.",
     "title": "The Teknykar platform",
     "intro": "One place for the readings, history and alerts from all your sensors, on the web and on your phone.",
     "features": [
@@ -208,12 +208,7 @@
     "mobileText": "Built for the person on site. Check a reading, receive an alert and control a device from wherever you are, over an encrypted connection.",
     "lnsTitle": "Runs on our own network server",
     "lnsText": "Readings from LoRaWAN sensors reach the platform through the Teknykar LNS, which checks and decrypts each message on the way.",
-    "lnsLink": "About the Teknykar LNS",
-    "packagesTitle": "Packages",
-    "packagesText": "Start small and move up when you need to. Tell us about your site and we will confirm what fits.",
-    "perMonth": "per month",
-    "onRequest": "Price on request",
-    "ask": "Ask about {name}"
+    "lnsLink": "About the Teknykar LNS"
   },
   "lns": {
     "metaTitle": "Teknykar LNS: LoRaWAN network server",
@@ -369,7 +364,7 @@
     "privacyTitle": "Privacy policy",
     "privacyDescription": "What information the Teknykar website and the Teknykar Sensors app collect, how it is used, and how to have it deleted.",
     "termsTitle": "Terms and conditions",
-    "termsDescription": "The terms for using the Teknykar website, including how the packages and prices shown here work.",
+    "termsDescription": "The terms for using the Teknykar website, its content and its links to other websites.",
     "updated": "Last updated: 23 December 2026"
   },
   "notFound": {

@@ -1,7 +1,7 @@
 /** What a message is about. A link such as /contact?topic=platform picks one in advance. */
 export const contactTopics = [
   { value: 'project', label: 'A new IoT project' },
-  { value: 'platform', label: 'The Teknykar platform and packages' },
+  { value: 'platform', label: 'The Teknykar platform' },
   { value: 'sensors', label: 'Sensors and gateways' },
   { value: 'support', label: 'Help with an existing system' },
   { value: 'other', label: 'Something else' },

@@ -1,20 +1,20 @@
 import { readdir } from 'fs/promises'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { articles, faq, packages, partners } from '../seed/content'
+import { articles, faq, partners } from '../seed/content'
 import { call } from './support/api'
 import { payload, resetDatabase, uploadFolder } from './support/db'
 
 const secret = process.env.PAYLOAD_SECRET!
 const runSeeder = (authorization = `Bearer ${secret}`) => call('POST', '/seed', { headers: authorization ? { authorization } : {} })
 
-const collections = ['packages', 'partners', 'faq', 'articles', 'projects', 'media', 'messages', 'users'] as const
+const collections = ['partners', 'faq', 'articles', 'projects', 'media', 'messages', 'users'] as const
 const counts = async () => {
   const p = await payload()
   return Object.fromEntries(await Promise.all(collections.map(async (collection) => [collection, (await p.count({ collection })).totalDocs])))
 }
 const nothing = Object.fromEntries(collections.map((c) => [c, 0]))
-const everything = { ...nothing, packages: packages.length, partners: partners.length, faq: faq.length, articles: articles.length, media: partners.length + articles.length }
+const everything = { ...nothing, partners: partners.length, faq: faq.length, articles: articles.length, media: partners.length + articles.length }
 
 describe('running the seeder', () => {
   beforeEach(resetDatabase)
@@ -39,7 +39,7 @@ describe('running the seeder', () => {
   it('changes nothing in the database when a run fails part of the way', async () => {
     const p = await payload()
     const create = p.create.bind(p)
-    // Articles come last, after the packages, partners and FAQ have been created.
+    // Articles come last, after the partners and FAQ have been created.
     vi.spyOn(p, 'create').mockImplementation(((options: Parameters<typeof create>[0]) =>
       options.collection === 'articles' ? Promise.reject(new Error('disk full')) : create(options)) as never)
 
@@ -49,12 +49,12 @@ describe('running the seeder', () => {
 
   it('fills only what is empty and leaves what staff made alone', async () => {
     const p = await payload()
-    await p.create({ collection: 'packages', data: { name: 'Ours', summary: 'Made by staff' } })
+    await p.create({ collection: 'faq', data: { question: 'Ours', answer: 'Made by staff' } })
 
     expect((await runSeeder()).status).toBe(200)
 
-    expect((await p.find({ collection: 'packages' })).docs.map((d) => d.name)).toEqual(['Ours'])
-    expect(await counts()).toEqual({ ...everything, packages: 1 })
+    expect((await p.find({ collection: 'faq' })).docs.map((d) => d.question)).toEqual(['Ours'])
+    expect(await counts()).toEqual({ ...everything, faq: 1 })
   })
 })
 
@@ -68,10 +68,9 @@ describe('a seeded site', () => {
     expect(await counts()).toEqual(everything)
   })
 
-  it('has the packages, partners and FAQ as written, in the same order', async () => {
+  it('has the partners and FAQ as written, in the same order', async () => {
     const p = await payload()
 
-    expect((await p.find({ collection: 'packages', pagination: false })).docs.map((d) => ({ name: d.name, summary: d.summary, monthlyPrice: d.monthlyPrice ?? null, features: d.features?.map((f) => f.text) }))).toEqual(packages)
     const partnerDocs = (await p.find({ collection: 'partners', pagination: false, depth: 1 })).docs
     expect(partnerDocs.map((d) => [d.name, d.website])).toEqual(partners.map((s) => [s.name, s.website]))
     expect(partnerDocs.map((d) => (d.logo as { alt: string }).alt)).toEqual(partners.map((s) => s.name))

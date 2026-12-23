@@ -39,7 +39,7 @@ describe('the public REST API, without signing in', () => {
     const attempts = await Promise.all([
       call('POST', '/messages', { body: { name: 'x', email: 'x@example.com', message: 'spam' } }),
       call('POST', '/articles', { body: { title: 'Spam', slug: 'spam' } }),
-      call('POST', '/packages', { body: { name: 'Free', summary: 'Free', monthlyPrice: 0 } }),
+      call('POST', '/faq', { body: { question: 'Spam?', answer: 'Spam' } }),
       call('PATCH', `/articles/${article.id}`, { body: { title: 'Defaced' } }),
       call('PATCH', '/articles?where[id][exists]=true', { body: { title: 'Defaced' } }),
       call('DELETE', `/articles/${article.id}`),

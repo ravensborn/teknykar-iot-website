@@ -1,25 +1,4 @@
-// The first content of the parts staff manage in the admin. Packages and partners come from the old site.
-
-export const packages = [
-  {
-    name: 'Starter',
-    summary: 'For a first project or a single site.',
-    monthlyPrice: 99.99,
-    features: ['5 IoT sensors', 'Basic connectivity', 'Web and mobile applications'],
-  },
-  {
-    name: 'Standard',
-    summary: 'For several rooms, machines or sites.',
-    monthlyPrice: 199.99,
-    features: ['15 IoT sensors', 'Advanced connectivity', 'Web and mobile applications', 'Enhanced analytics'],
-  },
-  {
-    name: 'Premium',
-    summary: 'For organisations with many sites or special requirements.',
-    monthlyPrice: null,
-    features: ['Unlimited IoT sensors', 'Enterprise-grade connectivity', 'Web and mobile applications', 'Dashboards and reports made for you'],
-  },
-]
+// The first content of the parts staff manage in the admin. The partners come from the old site.
 
 export const partners = [
   { name: 'Milesight', logo: 'milesight.png', website: 'https://www.milesight.com/' },
@@ -46,7 +25,7 @@ export const faq = [
   {
     question: 'Can I start with one site or a few sensors?',
     answer:
-      'Yes, and we recommend it. A small trial shows whether the readings are useful and whether the signal reaches every corner before you spend more. The Starter package covers five sensors.',
+      'Yes, and we recommend it. A small trial shows whether the readings are useful and whether the signal reaches every corner before you spend more.',
   },
   {
     question: 'Do the sensors need Wi-Fi or a power socket?',

@@ -1,5 +1,5 @@
-// Fills an empty database with the site's first content: the platform packages and partners
-// from the old site, the FAQ and three articles.
+// Fills an empty database with the site's first content: the partners from the old site,
+// the FAQ and three articles.
 //
 // Pictures are uploaded through Payload, so they are converted to WebP and stored under
 // UUID names like any picture uploaded in the admin.
@@ -11,7 +11,7 @@ import path from 'path'
 import type { CollectionSlug, Payload, PayloadRequest } from 'payload'
 import { commitTransaction, createLocalReq, initTransaction, killTransaction } from 'payload'
 
-import { articles, faq, packages, partners } from './content'
+import { articles, faq, partners } from './content'
 
 const text = (value: string) => ({ type: 'text', text: value, format: 0, detail: 0, mode: 'normal', style: '', version: 1 })
 
@@ -32,15 +32,6 @@ function richText(blocks: string[]) {
 }
 
 const parts: { collection: CollectionSlug; fill: (payload: Payload, req: PayloadRequest) => Promise<number> }[] = [
-  {
-    collection: 'packages',
-    fill: async (payload, req) => {
-      for (const [sortOrder, p] of packages.entries()) {
-        await payload.create({ collection: 'packages', data: { ...p, features: p.features.map((f) => ({ text: f })), sortOrder }, req })
-      }
-      return packages.length
-    },
-  },
   {
     collection: 'partners',
     fill: async (payload, req) => {

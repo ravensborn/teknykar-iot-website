@@ -12,7 +12,7 @@ The site has no store and sends no email: contact messages appear in the admin.
 - `docker-compose.prod.yml`: production on Dokploy.
 
 Fixed page texts are in `src/messages/en.json`, the legal pages in `src/content/legal`, and the colours in `src/app/(frontend)/globals.css`.
-Projects, articles, packages, partners and the FAQ are managed in the admin. Projects and Articles join the menu once something is published in them.
+Projects, articles, partners and the FAQ are managed in the admin. Projects and Articles join the menu once something is published in them.
 
 After changing a collection, create a migration, or the live site will miss the change:
 `docker compose -f docker-compose.test.yml run --rm test npx payload migrate:create <name>`
