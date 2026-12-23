@@ -1,0 +1,36 @@
+# The tests, on their own in-memory database. They never touch the dev database, .env or the storage keys.
+# Run:  docker compose -f docker-compose.test.yml run --rm test
+# Stop: docker compose -f docker-compose.test.yml down
+name: teknykar-iot-website-test
+
+services:
+  test:
+    image: node:26.15.1-alpine
+    user: '${UID:-1000}:${GID:-1000}'
+    working_dir: /app
+    command: npm test
+    environment:
+      HOME: /tmp
+      DATABASE_URL: postgres://teknykar:teknykar@test-db:5432/teknykar_test
+      PAYLOAD_SECRET: only-for-the-test-database
+      SITE_URL: https://test.example
+    volumes:
+      - .:/app
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  test-db:
+    image: postgres:18-alpine
+    container_name: teknykar-iot-test-db
+    environment:
+      POSTGRES_USER: teknykar
+      POSTGRES_PASSWORD: teknykar
+      POSTGRES_DB: teknykar_test
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U teknykar -d teknykar_test']
+      interval: 2s
+      timeout: 5s
+      retries: 20

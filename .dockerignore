@@ -1,0 +1,12 @@
+node_modules
+.next
+media
+.env
+.env*.local
+.git
+npm-debug.log*
+uploads
+# Tests are checked with npm run typecheck, never in the production build.
+tests
+vitest.config.mts
+.amp

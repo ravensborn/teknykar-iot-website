@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/*
+  Every colour of the site. Pages and components use only these names, so a new palette is a change here.
+  Yad chose the ink and orange on 23 Dec 2026; they match the logo.
+*/
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-ink: #10252e; /* headings, dark backgrounds */
+  --color-body: #3c4c53; /* running text */
+  --color-muted: #5b6a70; /* small labels; the lightest grey that reads well on white and on surface */
+  --color-line: #d8dddc; /* rules and borders */
+  --color-surface: #f4f3ef; /* light panels */
+  --color-brand: #d0450b; /* buttons and markers, with white text */
+  --color-link: #b23a08; /* links on white and on surface */
+  --color-brand-light: #ff8f52; /* orange on ink */
+  --color-ok: #1d6f4b;
+  --color-error: #b3261e;
+
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Jump links glide to their section. Next turns this off while changing pages (data-scroll-behavior on <html>). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The page's side margins and width. */
+@utility wrap {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility btn-primary {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-brand px-6 font-medium text-white transition-colors hover:bg-link;
+}
+
+@utility btn-outline {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-ink px-6 font-medium text-ink transition-colors hover:bg-ink hover:text-white;
+}
+
+/* A stand-alone link. The padding makes it tall enough for a thumb without moving the text around it. */
+@utility arrow-link {
+  @apply -my-3 inline-flex items-center gap-2 py-3 font-medium text-link underline decoration-link/30 underline-offset-4 hover:decoration-link;
+}
+
+@utility title-2 {
+  @apply text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl;
+}

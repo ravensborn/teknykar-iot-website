@@ -1,0 +1,39 @@
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import Image from 'next/image'
+
+import { imageUrl } from '@/lib/data'
+import type { Article, Project } from '@/payload-types'
+
+/** The cover, summary and text of an article or a project. */
+export function EntryBody({ entry, aside }: { entry: Article | Project; aside: React.ReactNode }) {
+  const cover = entry.cover && typeof entry.cover === 'object' ? entry.cover : null
+  const coverUrl = imageUrl(cover, 'large')
+
+  return (
+    <article className="wrap py-12 lg:py-16">
+      {coverUrl && (
+        <Image
+          src={coverUrl}
+          alt={cover?.alt ?? ''}
+          width={cover?.sizes?.large?.width || cover?.width || 1600}
+          height={cover?.sizes?.large?.height || cover?.height || 900}
+          priority
+          sizes="(min-width: 1280px) 1216px, 100vw"
+          className="mb-12 aspect-[3/2] w-full object-cover sm:aspect-[21/9]"
+        />
+      )}
+      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+        <div className="lg:col-span-3">{aside}</div>
+        <div className="lg:col-span-8 lg:col-start-5">
+          {entry.summary && <p className="text-xl leading-relaxed text-ink">{entry.summary}</p>}
+          {entry.content && (
+            <RichText
+              data={entry.content}
+              className="prose prose-lg mt-8 max-w-none text-body prose-headings:font-semibold prose-headings:text-ink prose-a:text-link prose-strong:text-ink"
+            />
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
