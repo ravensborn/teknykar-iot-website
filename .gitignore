@@ -37,3 +37,6 @@ next-env.d.ts
 
 /media
 /uploads
+
+# local Docker settings
+docker-compose.override.yml

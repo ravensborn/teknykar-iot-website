@@ -6,7 +6,7 @@ import { localePath, site } from '@/lib/site'
 
 import { JsonLd } from './JsonLd'
 
-export type Crumb = { label: string; href: string }
+type Crumb = { label: string; href: string }
 
 /** The top of every inner page: breadcrumbs with their structured data, the page's only h1, and an intro beside it. */
 export async function PageHeader({ title, intro, crumbs }: { title: string; intro?: string; crumbs: Crumb[] }) {
