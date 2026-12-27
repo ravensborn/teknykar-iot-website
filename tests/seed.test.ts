@@ -48,6 +48,20 @@ describe('running the seeder', () => {
     expect(await counts()).toEqual(nothing)
   })
 
+  // On a shared request the storage plugin puts the first picture in place of the later ones.
+  it('uploads each picture on a request of its own', async () => {
+    const p = await payload()
+    const create = vi.spyOn(p, 'create')
+    const update = vi.spyOn(p, 'update')
+
+    expect((await runSeeder()).status).toBe(200)
+
+    const uploads = create.mock.calls.filter(([o]) => o.collection === 'media').map(([o]) => o.req)
+    expect(uploads).toHaveLength(partners.length + articles.length)
+    expect(new Set(uploads).size).toBe(uploads.length)
+    for (const [options] of update.mock.calls) expect(uploads).not.toContain(options.req)
+  })
+
   it('fills only what is empty and leaves what staff made alone', async () => {
     const p = await payload()
     await p.create({ collection: 'faq', data: { question: 'Ours', answer: 'Made by staff' } })

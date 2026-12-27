@@ -74,7 +74,11 @@ const parts: { collection: CollectionSlug; fill: (payload: Payload, req: Payload
 ]
 
 async function upload(payload: Payload, req: PayloadRequest, file: string, alt: string) {
-  return (await payload.create({ collection: 'media', locale: 'en', data: { alt }, filePath: path.resolve(process.cwd(), file), req })).id
+  // The storage plugin remembers the first file on a request and stores it again on later saves,
+  // so each upload has its own request, in the same transaction.
+  const uploadReq = await createLocalReq({}, payload)
+  uploadReq.transactionID = await req.transactionID
+  return (await payload.create({ collection: 'media', locale: 'en', data: { alt }, filePath: path.resolve(process.cwd(), file), req: uploadReq })).id
 }
 
 /** Fills every collection that is still empty and returns what it did. */
