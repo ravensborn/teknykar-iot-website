@@ -15,9 +15,6 @@ export const site = {
   storeUrl: 'https://everythingiot.net',
   socials: {
     LinkedIn: 'https://www.linkedin.com/company/teknykar-iot',
-    Facebook: 'https://www.facebook.com/teknykar2023',
-    Instagram: 'https://www.instagram.com/teknykar_iot',
-    YouTube: 'https://www.youtube.com/@Teknykar-IOT',
   },
 }
 

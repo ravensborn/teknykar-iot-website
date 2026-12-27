@@ -28,8 +28,8 @@
     "page": "Page {page} of {total}"
   },
   "home": {
-    "metaTitle": "Teknykar IoT: sensors, networks and monitoring in Erbil",
-    "metaDescription": "Teknykar connects sensors, machines and buildings to one platform with live readings and alerts. IoT consulting, LoRaWAN networks and custom development from Erbil.",
+    "metaTitle": "Teknykar IoT: sensors, networks and monitoring in Kurdistan and Iraq",
+    "metaDescription": "Teknykar connects sensors, machines and buildings to one platform with live readings and alerts. IoT consulting, LoRaWAN networks and custom development in Kurdistan and Iraq.",
     "title": "Know what is happening at every site, without driving there",
     "intro": "Teknykar connects sensors, machines and buildings to one platform. You see live readings on your computer or phone and get an alert when something needs attention.",
     "primary": "Talk to an engineer",
@@ -73,8 +73,8 @@
     "limit": "Limit 5 °C"
   },
   "services": {
-    "metaTitle": "IoT services in Erbil and across Iraq",
-    "metaDescription": "IoT consulting, sensor selection, LoRaWAN connectivity, custom device and software development, security, and training from Teknykar in Erbil.",
+    "metaTitle": "IoT services in Kurdistan and Iraq",
+    "metaDescription": "IoT consulting, sensor selection, LoRaWAN connectivity, custom device and software development, security, and training from Teknykar in Kurdistan and Iraq.",
     "title": "Services",
     "intro": "Every IoT project has the same six jobs: plan it, measure, connect, build what is missing, protect it, and teach people to use it. We can do one of them for you or all six.",
     "includes": "What you get",
@@ -83,9 +83,9 @@
     "items": {
       "consulting": {
         "title": "IoT consulting",
-        "metaTitle": "IoT consulting and project planning in Erbil",
+        "metaTitle": "IoT consulting and project planning in Kurdistan and Iraq",
         "summary": "We visit the site, find out what is worth measuring, and write a plan with devices, coverage and cost.",
-        "metaDescription": "IoT consulting in Erbil: a site visit, a clear plan with devices and costs, and a small trial before you invest.",
+        "metaDescription": "IoT consulting in Kurdistan and Iraq: a site visit, a clear plan with devices and costs, and a small trial before you invest.",
         "lead": "Most IoT projects that fail were never planned: the wrong sensor, a dead spot in the building, or data nobody needed. We start with the decision you want to make and work back to the device.",
         "includes": [
           "A site visit to check coverage, power and mounting points",
@@ -139,7 +139,7 @@
         "title": "Custom development",
         "metaTitle": "Custom IoT devices, firmware and software",
         "summary": "When no ready-made product fits, we design the device, write the firmware and build the software.",
-        "metaDescription": "Custom IoT development in Erbil: prototypes, firmware, dashboards, mobile apps and integrations, from first idea to working system.",
+        "metaDescription": "Custom IoT development in Kurdistan and Iraq: prototypes, firmware, dashboards, mobile apps and integrations, from first idea to working system.",
         "lead": "Sometimes the machine is unusual, the protocol is old, or the report your manager wants does not exist. We build the missing piece and connect it to the rest.",
         "includes": [
           "Prototypes you can hold and test before committing",
@@ -173,9 +173,9 @@
       },
       "training": {
         "title": "Training and support",
-        "metaTitle": "IoT training and support in Erbil",
+        "metaTitle": "IoT training and support in Kurdistan and Iraq",
         "summary": "We teach your team to run the system themselves, and help when something goes wrong.",
-        "metaDescription": "IoT training and support in Erbil: hands-on workshops for operators and technicians, plus help after your system goes live.",
+        "metaDescription": "IoT training and support in Kurdistan and Iraq: hands-on workshops for operators and technicians, plus help after your system goes live.",
         "lead": "A system that only its installer understands will not last. We train the people who will use it every day, on their own equipment, and stay available afterwards.",
         "includes": [
           "Hands-on sessions with your devices and your dashboards",
@@ -288,7 +288,7 @@
   },
   "articles": {
     "metaTitle": "IoT articles and guides",
-    "metaDescription": "Practical articles about sensors, LoRaWAN networks and planning IoT projects, from the engineers at Teknykar in Erbil.",
+    "metaDescription": "Practical articles about sensors, LoRaWAN networks and planning IoT projects, from the engineers at Teknykar in Kurdistan and Iraq.",
     "title": "Articles",
     "intro": "Practical notes on sensors, networks and planning, written for people who have to make them work.",
     "related": "More articles"
@@ -300,10 +300,10 @@
     "intro": "Short answers to what people ask before they start."
   },
   "about": {
-    "metaTitle": "About us: an IoT company in Erbil",
-    "metaDescription": "Teknykar is an IoT company in Erbil. We plan, connect and support sensor systems, and build the platform that shows their data.",
+    "metaTitle": "About us: an IoT company in Kurdistan and Iraq",
+    "metaDescription": "Teknykar is an IoT company in Kurdistan and Iraq. We plan, connect and support sensor systems, and build the platform that shows their data.",
     "title": "About Teknykar",
-    "intro": "We are an Internet of Things company in Erbil. We make ordinary equipment report on itself, so the people responsible for it can act in time.",
+    "intro": "We are an Internet of Things company in Kurdistan and Iraq. We make ordinary equipment report on itself, so the people responsible for it can act in time.",
     "storyTitle": "IoT without the mystery",
     "story1": "The Internet of Things sounds complicated. In practice it answers simple questions. Is the fridge cold? Is the tank full? Is the pump running? Where is the truck?",
     "story2": "We started Teknykar to make those answers easy to get, for a single shop as much as for a large company. We explain what each part does, say so when you don't need something, and stay involved after installation.",
@@ -319,7 +319,7 @@
     "groupLink": "Visit the Everything IoT store"
   },
   "contact": {
-    "metaTitle": "Contact Teknykar in Erbil",
+    "metaTitle": "Contact Teknykar in Kurdistan and Iraq",
     "metaDescription": "Call, email or write to Teknykar about an IoT project. Our office is on Khabat Street in Ankawa, Erbil, open Saturday to Thursday.",
     "title": "Contact us",
     "intro": "Tell us what you want to measure or control. We will read it and answer.",
@@ -360,7 +360,7 @@
     "button": "Send a message"
   },
   "footer": {
-    "about": "Teknykar plans, connects and supports IoT systems from Erbil, Kurdistan Region of Iraq.",
+    "about": "Teknykar plans, connects and supports IoT systems in Kurdistan and Iraq.",
     "company": "Company",
     "contact": "Contact",
     "store": "Everything IoT store",
